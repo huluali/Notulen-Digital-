@@ -1,0 +1,6 @@
+{
+  "name": "Notula",
+  "description": "Aplikasi notulen digital dengan transkripsi suara otomatis, ringkasan poin penting, enkripsi end-to-end, sinkronisasi Google Calendar, mode offline, dan pengingat push.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
