@@ -1,7 +1,8 @@
 import { GoogleGenAI, Type } from '@google/genai';
 import crypto from 'crypto';
 import 'dotenv/config';
-import express, { Express, Request, Response } from 'express';
+import express from 'express';
+import type { Express, Request, Response } from 'express';
 
 const ALLOWED_AUDIO_MIME_PREFIXES = [
   'audio/',
