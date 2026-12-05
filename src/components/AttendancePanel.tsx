@@ -590,13 +590,13 @@ export const AttendancePanel: React.FC<AttendancePanelProps> = ({
               <div className="grid gap-3 sm:grid-cols-2">
                 <div>
                   <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">
-                    Jabatan / Divisi
+                    Jabatan / Unsur
                   </label>
                   <input
                     type="text"
                     value={kioskRole}
                     onChange={(e) => setKioskRole(e.target.value)}
-                    placeholder="Analis Operasional"
+                    placeholder="Penghulu / Penyuluh / Staf"
                     className="mt-1 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                   />
                 </div>
@@ -622,7 +622,7 @@ export const AttendancePanel: React.FC<AttendancePanelProps> = ({
                   type="email"
                   value={kioskEmail}
                   onChange={(e) => setKioskEmail(e.target.value)}
-                  placeholder="siti@perusahaan.com"
+                  placeholder="staf@kua.go.id"
                   className="mt-1 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                 />
               </div>

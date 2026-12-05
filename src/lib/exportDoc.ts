@@ -45,7 +45,8 @@ export function buildMeetingWhatsAppText(
   );
 
   const blocks: string[] = [
-    `*NOTULEN RAPAT: ${meeting.title}*`,
+    '*NOTULEN DIGITAL KUA SOMBA OPU*',
+    `*${meeting.title}*`,
     `Tanggal: ${formatMeetingDate(meeting.dateISO)}`,
     `Durasi: ${formatDuration(meeting.durationSeconds)}`,
     '',
@@ -91,7 +92,8 @@ export function buildMeetingPlainText(meeting: MeetingRecord): string {
     (p) => p.attendanceStatus === 'present'
   );
   const lines: string[] = [
-    `NOTULEN RAPAT: ${meeting.title}`,
+    'NOTULEN DIGITAL KUA KECAMATAN SOMBA OPU',
+    `Agenda Rapat: ${meeting.title}`,
     `Tanggal & Waktu: ${formatMeetingDate(meeting.dateISO)}`,
     `Durasi Rekaman: ${formatDuration(meeting.durationSeconds)}`,
     meeting.calendarLocation ? `Lokasi / Tautan: ${meeting.calendarLocation}` : '',
@@ -145,6 +147,8 @@ export function buildMeetingPlainText(meeting: MeetingRecord): string {
 export function buildMeetingMarkdown(meeting: MeetingRecord): string {
   const md: string[] = [
     `# ${meeting.title}`,
+    '',
+    '_Notulen Digital KUA Kecamatan Somba Opu_',
     '',
     `- **Tanggal:** ${formatMeetingDate(meeting.dateISO)}`,
     `- **Durasi:** ${formatDuration(meeting.durationSeconds)}`,
@@ -243,7 +247,10 @@ export function buildMeetingWordDocHtml(meeting: MeetingRecord): string {
 <title>${escapeHtml(meeting.title)}</title>
 <style>
   body { font-family: Calibri, Arial, sans-serif; color: #0f172a; line-height: 1.5; margin: 28px; }
-  h1 { color: #0f766e; font-size: 20pt; margin-bottom: 6px; }
+  .inst-header { border-bottom: 2px solid #0f766e; padding-bottom: 10px; margin-bottom: 18px; }
+  .inst-kicker { color: #0f766e; font-size: 9.5pt; font-weight: bold; letter-spacing: 0.04em; text-transform: uppercase; margin: 0; }
+  .inst-name { color: #0f172a; font-size: 13pt; font-weight: bold; margin: 2px 0 0; }
+  h1 { color: #0f766e; font-size: 18pt; margin-bottom: 6px; }
   h2 { color: #1e293b; font-size: 13pt; margin-top: 18px; border-bottom: 1px solid #e2e8f0; padding-bottom: 4px; }
   p, li { font-size: 10.5pt; }
   .meta { color: #475569; font-size: 10pt; margin-bottom: 16px; }
@@ -252,6 +259,10 @@ export function buildMeetingWordDocHtml(meeting: MeetingRecord): string {
 </style>
 </head>
 <body>
+  <div class="inst-header">
+    <p class="inst-kicker">Notulen Digital Resmi</p>
+    <p class="inst-name">Kantor Urusan Agama (KUA) Kecamatan Somba Opu</p>
+  </div>
   <h1>${escapeHtml(meeting.title)}</h1>
   <div class="meta">
     Tanggal: ${escapeHtml(formatMeetingDate(meeting.dateISO))} &middot; Durasi: ${escapeHtml(formatDuration(meeting.durationSeconds))}

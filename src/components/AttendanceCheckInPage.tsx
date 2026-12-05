@@ -100,13 +100,15 @@ export const AttendanceCheckInPage: React.FC<AttendanceCheckInPageProps> = ({
     <div className="min-h-screen bg-slate-50 px-4 py-10 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
       <div className="mx-auto max-w-lg space-y-6">
         <div className="flex items-center justify-between">
-          <span className="font-display text-xl font-bold tracking-tight">Notula</span>
+          <span className="font-display text-lg font-bold tracking-tight">
+            Notulen KUA Somba Opu
+          </span>
           <button
             type="button"
             onClick={onExitToApp}
             className="text-xs font-medium text-teal-700 hover:underline dark:text-teal-400"
           >
-            Buka Ruang Kerja Notula
+            Buka Aplikasi Notulen
           </button>
         </div>
 
@@ -190,13 +192,13 @@ export const AttendanceCheckInPage: React.FC<AttendanceCheckInPageProps> = ({
                     <div className="grid gap-4 sm:grid-cols-2">
                       <div>
                         <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">
-                          Jabatan / Divisi
+                          Jabatan / Unsur
                         </label>
                         <input
                           type="text"
                           value={role}
                           onChange={(e) => setRole(e.target.value)}
-                          placeholder="Manajer Produk"
+                          placeholder="Penghulu / Penyuluh / Staf"
                           className="mt-1 w-full rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm text-slate-900 focus:border-teal-600 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                         />
                       </div>
@@ -222,7 +224,7 @@ export const AttendanceCheckInPage: React.FC<AttendanceCheckInPageProps> = ({
                         type="email"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        placeholder="budi@perusahaan.com"
+                        placeholder="staf@kua.go.id"
                         className="mt-1 w-full rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm text-slate-900 focus:border-teal-600 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                       />
                     </div>

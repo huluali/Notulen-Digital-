@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { User } from 'firebase/auth';
 import {
+  ArrowLeft,
   Bell,
   Calendar,
   FileText,
@@ -82,6 +83,7 @@ export default function App() {
 
   const [activeTab, setActiveTab] = useState<ActiveTab>('meetings');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [mobileShowDetail, setMobileShowDetail] = useState(false);
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
 
   const [vaultMeta, setVaultMeta] = useState<VaultMeta | null>(null);
@@ -707,20 +709,29 @@ export default function App() {
     (m) => m.status === 'offline_queued'
   ).length;
 
-  const navItems: Array<{
+  const primaryNavItems: Array<{
     id: ActiveTab;
     label: string;
     icon: React.ComponentType<{ className?: string }>;
   }> = [
-    { id: 'meetings', label: 'Notulen & Riwayat', icon: FileText },
-    { id: 'recorder', label: 'Studio Rekam', icon: Mic },
-    { id: 'calendar', label: 'Jadwal Kalender', icon: Calendar },
-    { id: 'notifications', label: 'Pengingat Push', icon: Bell },
-    { id: 'vault', label: 'Brankas E2EE', icon: Shield },
+    { id: 'meetings', label: 'Daftar Notulen', icon: FileText },
+    { id: 'recorder', label: 'Rekam Rapat', icon: Mic },
+    { id: 'calendar', label: 'Jadwal Rapat', icon: Calendar },
   ];
 
+  const settingsNavItems: Array<{
+    id: ActiveTab;
+    label: string;
+    icon: React.ComponentType<{ className?: string }>;
+  }> = [
+    { id: 'notifications', label: 'Pengingat Push', icon: Bell },
+    { id: 'vault', label: 'Keamanan Data', icon: Shield },
+  ];
+
+  const allNavItems = [...primaryNavItems, ...settingsNavItems];
+
   const activeSectionLabel =
-    navItems.find((n) => n.id === activeTab)?.label ?? 'Notulen';
+    allNavItems.find((n) => n.id === activeTab)?.label ?? 'Daftar Notulen';
 
   if (checkInSessionId) {
     return (
@@ -752,13 +763,17 @@ export default function App() {
           mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
-        <div className="flex h-16 items-center justify-between border-b border-slate-200 px-5 dark:border-slate-800">
+        <div className="flex h-14 sm:h-16 items-center justify-between border-b border-slate-200 px-5 dark:border-slate-800">
           <button
             type="button"
-            onClick={() => setActiveTab('meetings')}
-            className="font-display text-xl font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0 dark:text-slate-100"
+            onClick={() => {
+              setActiveTab('meetings');
+              setMobileShowDetail(false);
+              setMobileMenuOpen(false);
+            }}
+            className="font-display text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0 dark:text-slate-100"
           >
-            Notula
+            Notulen KUA
           </button>
           <button
             type="button"
@@ -770,36 +785,69 @@ export default function App() {
           </button>
         </div>
 
-        <nav className="flex-1 space-y-1 p-3">
-          {navItems.map((item) => {
-            const Icon = item.icon;
-            const active = activeTab === item.id;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => {
-                  setActiveTab(item.id);
-                  setMobileMenuOpen(false);
-                }}
-                className={`flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium transition-colors whitespace-nowrap shrink-0 ${
-                  active
-                    ? 'bg-teal-50 text-teal-800 dark:bg-teal-950/60 dark:text-teal-300'
-                    : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100'
-                }`}
-              >
-                <span className="flex items-center gap-2.5">
-                  <Icon className="h-4 w-4 shrink-0" />
-                  <span>{item.label}</span>
-                </span>
-                {item.id === 'meetings' && offlineQueueCount > 0 && (
-                  <span className="font-mono text-xs tabular-nums text-amber-700 dark:text-amber-400">
-                    {offlineQueueCount}
+        <nav className="flex-1 overflow-y-auto p-3 space-y-5">
+          <div className="space-y-1">
+            {primaryNavItems.map((item) => {
+              const Icon = item.icon;
+              const active = activeTab === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => {
+                    setActiveTab(item.id);
+                    if (item.id === 'meetings') setMobileShowDetail(false);
+                    setMobileMenuOpen(false);
+                  }}
+                  className={`flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium transition-colors whitespace-nowrap shrink-0 ${
+                    active
+                      ? 'bg-teal-50 text-teal-800 dark:bg-teal-950/60 dark:text-teal-300'
+                      : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100'
+                  }`}
+                >
+                  <span className="flex items-center gap-2.5">
+                    <Icon className="h-4 w-4 shrink-0" />
+                    <span>{item.label}</span>
                   </span>
-                )}
-              </button>
-            );
-          })}
+                  {item.id === 'meetings' && offlineQueueCount > 0 && (
+                    <span className="font-mono text-xs tabular-nums text-amber-700 dark:text-amber-400">
+                      {offlineQueueCount}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="border-t border-slate-200 pt-4 dark:border-slate-800">
+            <p className="px-3 pb-1.5 text-xs font-medium text-slate-400 dark:text-slate-500">
+              Pengaturan
+            </p>
+            <div className="space-y-1">
+              {settingsNavItems.map((item) => {
+                const Icon = item.icon;
+                const active = activeTab === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => {
+                      setActiveTab(item.id);
+                      setMobileMenuOpen(false);
+                    }}
+                    className={`flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors whitespace-nowrap shrink-0 ${
+                      active
+                        ? 'bg-teal-50 text-teal-800 dark:bg-teal-950/60 dark:text-teal-300'
+                        : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100'
+                    }`}
+                  >
+                    <Icon className="h-4 w-4 shrink-0" />
+                    <span>{item.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
         </nav>
 
         <div className="space-y-3 border-t border-slate-200 p-4 dark:border-slate-800">
@@ -823,7 +871,7 @@ export default function App() {
           ) : (
             <GoogleSignInButton
               compact
-              label="Sign in with Google"
+              label="Masuk Google"
               onClick={() => void handleSignInWorkspace()}
               disabled={!isOnline}
             />
@@ -876,13 +924,17 @@ export default function App() {
               </button>
             )}
           </div>
+
+          <p className="border-t border-slate-100 pt-2.5 text-[11px] text-slate-400 dark:border-slate-800 dark:text-slate-500">
+            KUA Kecamatan Somba Opu
+          </p>
         </div>
       </aside>
 
       {/* Main Content Area */}
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Top Bar Contract: Breadcrumb | Search | Primary CTA */}
-        <header className="no-print sticky top-0 z-20 flex h-16 items-center justify-between gap-4 border-b border-slate-200 bg-white/95 px-4 backdrop-blur-xs dark:border-slate-800 dark:bg-slate-900/95 sm:px-6">
+        <header className="no-print sticky top-0 z-20 flex h-14 sm:h-16 items-center justify-between gap-4 border-b border-slate-200 bg-white/95 px-4 backdrop-blur-xs dark:border-slate-800 dark:bg-slate-900/95 sm:px-6">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
@@ -893,7 +945,7 @@ export default function App() {
               <Menu className="h-5 w-5" />
             </button>
             <div className="flex items-center gap-2 text-sm whitespace-nowrap shrink-0">
-              <span className="hidden text-slate-400 sm:inline">Notula</span>
+              <span className="hidden text-slate-400 sm:inline">Notulen KUA Somba Opu</span>
               <span className="hidden text-slate-300 sm:inline" aria-hidden="true">
                 /
               </span>
@@ -976,7 +1028,7 @@ export default function App() {
         )}
 
         {/* Viewport Body */}
-        <main className="flex-1 p-4 sm:p-6 lg:p-8">
+        <main className="flex-1 p-4 pb-20 sm:p-6 sm:pb-20 lg:p-8 lg:pb-8">
           {activeTab === 'meetings' && (
             <>
               {isVaultLocked ? (
@@ -1023,7 +1075,11 @@ export default function App() {
               ) : (
                 <div className="grid gap-6 lg:grid-cols-12">
                   {/* Meeting History List & Search */}
-                  <section className="no-print space-y-4 lg:col-span-4 xl:col-span-4">
+                  <section
+                    className={`no-print space-y-4 lg:col-span-4 xl:col-span-4 ${
+                      mobileShowDetail ? 'hidden lg:block' : 'block'
+                    }`}
+                  >
                     <div className="md:hidden">
                       <div className="relative">
                         <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
@@ -1111,7 +1167,10 @@ export default function App() {
                             <button
                               key={m.id}
                               type="button"
-                              onClick={() => setSelectedMeetingId(m.id)}
+                              onClick={() => {
+                                setSelectedMeetingId(m.id);
+                                setMobileShowDetail(true);
+                              }}
                               className={`block w-full p-4 text-left transition-colors ${
                                 active
                                   ? 'bg-teal-50/70 dark:bg-teal-950/30'
@@ -1149,9 +1208,24 @@ export default function App() {
                   </section>
 
                   {/* Selected Meeting Detail */}
-                  <section className="lg:col-span-8 xl:col-span-8">
+                  <section
+                    className={`lg:col-span-8 xl:col-span-8 ${
+                      mobileShowDetail ? 'block' : 'hidden lg:block'
+                    }`}
+                  >
+                    {selectedMeeting && (
+                      <button
+                        type="button"
+                        onClick={() => setMobileShowDetail(false)}
+                        className="no-print mb-3 inline-flex items-center gap-1.5 text-xs font-medium text-teal-700 hover:underline lg:hidden dark:text-teal-400"
+                      >
+                        <ArrowLeft className="h-3.5 w-3.5" />
+                        <span>Kembali ke Daftar Notulen</span>
+                      </button>
+                    )}
+
                     {selectedMeeting ? (
-                      <div className="print-container rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
+                      <div className="print-container rounded-xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900">
                         <MeetingDetailPanel
                           meeting={selectedMeeting}
                           cryptoKey={vaultMeta?.enabled ? cryptoKey : null}
@@ -1235,6 +1309,43 @@ export default function App() {
             />
           )}
         </main>
+
+        {/* Compact Mobile Quick Nav Bar */}
+        <nav
+          aria-label="Navigasi cepat perangkat seluler"
+          className="no-print fixed inset-x-0 bottom-0 z-20 flex h-13 items-center justify-around border-t border-slate-200 bg-white/95 px-2 backdrop-blur-xs lg:hidden dark:border-slate-800 dark:bg-slate-900/95"
+        >
+          {primaryNavItems.map((item) => {
+            const Icon = item.icon;
+            const active = activeTab === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => {
+                  setActiveTab(item.id);
+                  if (item.id === 'meetings') setMobileShowDetail(false);
+                }}
+                className={`flex flex-1 flex-col items-center justify-center gap-0.5 py-1 text-[11px] font-medium transition-colors ${
+                  active
+                    ? 'text-teal-700 dark:text-teal-400'
+                    : 'text-slate-500 hover:text-slate-900 dark:text-slate-400'
+                }`}
+              >
+                <Icon className="h-4 w-4" />
+                <span className="truncate">{item.id === 'meetings' ? 'Notulen' : item.id === 'recorder' ? 'Rekam' : 'Jadwal'}</span>
+              </button>
+            );
+          })}
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen(true)}
+            className="flex flex-1 flex-col items-center justify-center gap-0.5 py-1 text-[11px] font-medium text-slate-500 hover:text-slate-900 dark:text-slate-400"
+          >
+            <Menu className="h-4 w-4" />
+            <span>Menu</span>
+          </button>
+        </nav>
       </div>
     </div>
   );

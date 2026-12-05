@@ -9,6 +9,7 @@ import {
   Lock,
   Mail,
   MessageCircle,
+  MoreVertical,
   Plus,
   RefreshCw,
   Share2,
@@ -99,6 +100,7 @@ export const MeetingDetailPanel: React.FC<MeetingDetailPanelProps> = ({
   >('summary');
   const [audioUrl, setAudioUrl] = useState<string | null>(null);
   const [showExportMenu, setShowExportMenu] = useState(false);
+  const [showMoreMenu, setShowMoreMenu] = useState(false);
   const [showShareModal, setShowShareModal] = useState(false);
   const [shareChannel, setShareChannel] = useState<'whatsapp' | 'gmail'>('whatsapp');
   const [showFollowUpModal, setShowFollowUpModal] = useState(false);
@@ -376,6 +378,16 @@ export const MeetingDetailPanel: React.FC<MeetingDetailPanelProps> = ({
 
   return (
     <div className="print-container space-y-6">
+      {/* Official Print Letterhead (Visible on Print / PDF Export Only) */}
+      <div className="hidden print:block border-b-2 border-teal-700 pb-3 mb-4">
+        <p className="text-[11px] font-semibold uppercase tracking-wider text-teal-800">
+          Notulen Digital Resmi
+        </p>
+        <p className="font-display text-base font-bold text-slate-900">
+          Kantor Urusan Agama (KUA) Kecamatan Somba Opu
+        </p>
+      </div>
+
       {/* Header & Inline Metadata (Zero-Pill Discipline) */}
       <div className="border-b border-slate-200 pb-6 dark:border-slate-800">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
@@ -430,6 +442,8 @@ export const MeetingDetailPanel: React.FC<MeetingDetailPanelProps> = ({
             <button
               type="button"
               onClick={() => {
+                setShowExportMenu(false);
+                setShowMoreMenu(false);
                 setShareChannel('whatsapp');
                 setShowShareModal(true);
               }}
@@ -442,19 +456,24 @@ export const MeetingDetailPanel: React.FC<MeetingDetailPanelProps> = ({
             <button
               type="button"
               onClick={() => {
+                setShowExportMenu(false);
+                setShowMoreMenu(false);
                 setShareChannel('gmail');
                 setShowShareModal(true);
               }}
               className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 transition-colors whitespace-nowrap shrink-0 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
             >
-              <Share2 className="h-3.5 w-3.5" />
-              <span>Bagikan Email</span>
+              <Mail className="h-3.5 w-3.5" />
+              <span>Email</span>
             </button>
 
             <div className="relative">
               <button
                 type="button"
-                onClick={() => setShowExportMenu((prev) => !prev)}
+                onClick={() => {
+                  setShowMoreMenu(false);
+                  setShowExportMenu((prev) => !prev);
+                }}
                 className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 transition-colors whitespace-nowrap shrink-0 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
               >
                 <Download className="h-3.5 w-3.5" />
@@ -485,23 +504,57 @@ export const MeetingDetailPanel: React.FC<MeetingDetailPanelProps> = ({
               )}
             </div>
 
-            <button
-              type="button"
-              onClick={() => setShowFollowUpModal(true)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 transition-colors whitespace-nowrap shrink-0 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
-            >
-              <CalendarPlus className="h-3.5 w-3.5" />
-              <span>Jadwal Lanjutan</span>
-            </button>
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => {
+                  setShowExportMenu(false);
+                  setShowMoreMenu((prev) => !prev);
+                }}
+                aria-label="Opsi lainnya"
+                className="inline-flex items-center justify-center rounded-lg border border-slate-200 bg-white p-2 text-slate-600 hover:bg-slate-50 transition-colors dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
+              >
+                <MoreVertical className="h-3.5 w-3.5" />
+              </button>
 
-            <button
-              type="button"
-              onClick={() => setShowDeleteConfirm(true)}
-              aria-label="Hapus notulen"
-              className="inline-flex items-center justify-center rounded-lg border border-slate-200 bg-white p-2 text-slate-500 hover:border-red-200 hover:bg-red-50 hover:text-red-600 transition-colors dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400 dark:hover:bg-red-950/50 dark:hover:text-red-400"
-            >
-              <Trash2 className="h-3.5 w-3.5" />
-            </button>
+              {showMoreMenu && (
+                <div className="absolute right-0 z-30 mt-1.5 w-52 rounded-xl border border-slate-200 bg-white p-1.5 shadow-lg dark:border-slate-700 dark:bg-slate-900">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setShowMoreMenu(false);
+                      void handleCopySummary();
+                    }}
+                    className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-xs font-medium text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800"
+                  >
+                    <Copy className="h-3.5 w-3.5" />
+                    <span>Salin Ringkasan</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setShowMoreMenu(false);
+                      setShowFollowUpModal(true);
+                    }}
+                    className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-xs font-medium text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800"
+                  >
+                    <CalendarPlus className="h-3.5 w-3.5" />
+                    <span>Jadwal Lanjutan</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setShowMoreMenu(false);
+                      setShowDeleteConfirm(true);
+                    }}
+                    className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-xs font-medium text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/50"
+                  >
+                    <Trash2 className="h-3.5 w-3.5" />
+                    <span>Hapus Notulen</span>
+                  </button>
+                </div>
+              )}
+            </div>
           </div>
         </div>
 

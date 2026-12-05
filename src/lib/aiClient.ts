@@ -28,6 +28,12 @@ export async function transcribeAudioOnServer(
     }),
   });
 
+  if (res.status === 413) {
+    throw new Error(
+      'Ukuran file audio terlalu besar untuk batas upload serverless Vercel (maksimal ~3,3 MB file / 4,5 MB payload). Rekam segmen lebih singkat atau gunakan file audio terkompresi (.mp3/.ogg/.webm).'
+    );
+  }
+
   const data = (await res.json().catch(() => ({}))) as {
     transcript?: string;
     error?: string;

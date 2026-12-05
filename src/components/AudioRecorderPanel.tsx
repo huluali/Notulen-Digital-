@@ -358,10 +358,10 @@ export const AudioRecorderPanel: React.FC<AudioRecorderPanelProps> = ({
       <div className="flex flex-col gap-4 border-b border-slate-200 pb-6 dark:border-slate-800 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h2 className="text-2xl font-semibold tracking-tight text-slate-900 dark:text-slate-100">
-            Studio Perekam &amp; Transkripsi
+            Rekam &amp; Susun Notulen Rapat
           </h2>
           <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-            Rekam audio rapat secara langsung atau unggah berkas suara untuk transkripsi dan ringkasan otomatis.
+            Rekam suara rapat langsung, unggah berkas audio, atau tempel catatan untuk diringkas otomatis.
           </p>
         </div>
 
@@ -431,7 +431,7 @@ export const AudioRecorderPanel: React.FC<AudioRecorderPanelProps> = ({
             type="text"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            placeholder="Contoh: Evaluasi Produk Kuartal IV"
+            placeholder="Contoh: Rapat Koordinasi Penghulu & Staf KUA"
             className="mt-1.5 w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
           />
         </div>
@@ -461,7 +461,7 @@ export const AudioRecorderPanel: React.FC<AudioRecorderPanelProps> = ({
           htmlFor="participant-email-input"
           className="block text-xs font-medium text-slate-700 dark:text-slate-300"
         >
-          Email atau Nomor WhatsApp Peserta (untuk pengiriman hasil rapat)
+          Email atau Nomor WhatsApp Peserta (opsional, peserta juga bisa isi sendiri lewat QR Absensi)
         </label>
         <div className="mt-1.5 flex gap-2">
           <input
@@ -475,7 +475,7 @@ export const AudioRecorderPanel: React.FC<AudioRecorderPanelProps> = ({
                 addParticipant();
               }
             }}
-            placeholder="nama@perusahaan.com atau 081234567890 (pisahkan dengan koma)"
+            placeholder="staf@kua.go.id atau 081234567890 (pisahkan koma)"
             className="flex-1 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
           />
           <button

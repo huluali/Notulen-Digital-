@@ -15,9 +15,9 @@ export default defineConfig(() => {
         includeAssets: ['icon.svg', 'apple-touch-icon.png', 'pwa-192x192.png', 'pwa-512x512.png', 'pwa-maskable-512x512.png'],
         manifest: {
           id: '/',
-          name: 'Notula — Notulen Digital Terenkripsi',
-          short_name: 'Notula',
-          description: 'Aplikasi notulen digital dengan transkripsi suara otomatis, ringkasan cerdas, enkripsi end-to-end, sinkronisasi kalender, dan mode offline.',
+          name: 'Notulen Digital KUA Somba Opu',
+          short_name: 'Notulen KUA',
+          description: 'Aplikasi notulen digital resmi KUA Kecamatan Somba Opu untuk rekaman rapat, transkripsi otomatis, absensi QR, dan pengiriman hasil ke WhatsApp atau PDF.',
           theme_color: '#0f766e',
           background_color: '#f8fafc',
           display: 'standalone',
